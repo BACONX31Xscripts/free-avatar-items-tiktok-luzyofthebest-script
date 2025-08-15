@@ -1,0 +1,47 @@
+local player = game.Players.LocalPlayer
+local playerName = player.Name
+
+local mainFrame = script.Parent.MainFrame
+local loadingFrame = mainFrame.LoadingFrame
+local progressBar = loadingFrame.ProgressBar
+local percentLabel = loadingFrame.PercentLabel
+local toggleButton = mainFrame.ToggleButton
+local closeButton = mainFrame.CloseButton
+local thanksLabel = mainFrame.ThanksLabel
+
+-- Başlangıç: GUI küçültülmüş değil, LoadingFrame aktif
+mainFrame.Size = UDim2.new(0.5,0,0.5,0)
+loadingFrame.Visible = true
+thanksLabel.Visible = false
+
+-- Loading animasyonu
+local progress = 0
+local loadingTime = 3 -- saniye
+local step = 0.01
+
+while progress < 1 do
+    progress = progress + step
+    percentLabel.Text = math.floor(progress*100).."%"
+    progressBar.Size = UDim2.new(progress,0,1,0)
+    wait(loadingTime*step)
+end
+
+percentLabel.Text = "100%"
+
+-- Loading bittiğinde gösterilecek
+loadingFrame.Visible = false
+mainFrame.Visible = true
+
+-- GUI küçültme/büyütme fonksiyonu
+toggleButton.MouseButton1Click:Connect(function()
+    if mainFrame.Size == UDim2.new(0.5,0,0.5,0) then
+        mainFrame.Size = UDim2.new(0.2,0,0.05,0)
+        thanksLabel.Text = "Teşekkürler, "..playerName
+        thanksLabel.Visible = true
+    else
+        mainFrame.Size = UDim2.new(0.5,0,0.5,0)
+        thanksLabel.Visible = false
+    end
+end)
+
+-- GUI kap
